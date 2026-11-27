@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keeps secrets like JWT_SECRET off GitHub)
+.env
+
+# Debug logs
+npm-debug.log*
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
