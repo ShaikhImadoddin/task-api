@@ -37,8 +37,7 @@ router.get("/:id", (req,res) => {
     });
 });
 
-// Post /tasks - create a new task
-
+// POST /tasks - create a new task
 router.post("/" , (req,res) => {
     const {title, description , completed } = req.body;
 
@@ -65,5 +64,64 @@ router.post("/" , (req,res) => {
     });
 });
 
+// PUT /tasks/:id — Update an existing task by ID
+router.put("/:id", (req, res) => {
+    const id = parseInt(req.params.id, 10);
+
+    if(isNaN(id)){
+        return res.status(400).json({
+            success: false,
+            message: "Task ID must be a valid number."
+        });
+    }
+
+    const task = tasks.find((item) => item.id === id);
+
+    if(!task){
+        return res.status(404).json({
+        success: false,
+        message: `Task with ID ${id} not found.`
+        });
+    }
+
+    const { title, description, completed } = req.body || {};
+
+    if(title !== undefined){
+        if(typeof title !== "string" || title.trim() === ""){
+            return res.status(400).json({
+                success: false,
+                message: "Task title must be a non-empty string"
+            });
+        }
+        task.title = title.trim();
+    }
+
+    if(description !== undefined){
+        if(typeof description !== "string"){
+            return res.status(400).json({
+                success: false,
+                message: "Task description must be a string."
+            });
+        }
+        task.description = description.trim();
+    }
+
+    if (completed !== undefined) {
+        if (typeof completed !== "boolean") {
+            return res.status(400).json({
+                success: false,
+                message: "Completed status must be a boolean (true or false)."
+            });
+        }
+        task.completed = completed;
+    }
+
+    res.status(200).json({
+        success: true,
+        message: "Task updated successfully.",
+        data: task
+    });
+
+});
 
 module.exports = router;
