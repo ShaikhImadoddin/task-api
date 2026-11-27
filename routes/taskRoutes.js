@@ -124,4 +124,35 @@ router.put("/:id", (req, res) => {
 
 });
 
+// DELETE /tasks/:id - delete task by id
+router.delete("/:id", (req, res) => {
+    const id = parseInt(req.params.id, 10);
+
+    if (isNaN(id)) {
+        return res.status(400).json({
+        success: false,
+        message: "Task ID must be a valid number."
+        });
+    }
+
+    const taskIndex = tasks.findIndex((item) => item.id === id);
+
+    if (taskIndex === -1) {
+        return res.status(404).json({
+        success: false,
+        message: `Task with ID ${id} not found.`
+        });
+    }
+
+    const deletedTask = tasks.splice(taskIndex, 1)[0];
+
+    res.status(200).json({
+        success: true,
+        message: "Task deleted successfully.",
+        data: deletedTask
+    });
+});
+
+
+
 module.exports = router;
