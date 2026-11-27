@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const {tasks , getNextId} = require("../data/tasks");
+const verifyToken = require("../middleware/auth");
 
 // get /tasks retrieve all tasks
 router.get("/", (req,res) => {
@@ -38,7 +39,7 @@ router.get("/:id", (req,res) => {
 });
 
 // POST /tasks - create a new task
-router.post("/" , (req,res) => {
+router.post("/" , verifyToken, (req,res) => {
     const {title, description , completed } = req.body;
 
     if(!title || typeof title  !== "string" || title.trim() === ""){
@@ -65,7 +66,7 @@ router.post("/" , (req,res) => {
 });
 
 // PUT /tasks/:id — Update an existing task by ID
-router.put("/:id", (req, res) => {
+router.put("/:id", verifyToken, (req, res) => {
     const id = parseInt(req.params.id, 10);
 
     if(isNaN(id)){
@@ -125,7 +126,7 @@ router.put("/:id", (req, res) => {
 });
 
 // DELETE /tasks/:id - delete task by id
-router.delete("/:id", (req, res) => {
+router.delete("/:id", verifyToken, (req, res) => {
     const id = parseInt(req.params.id, 10);
 
     if (isNaN(id)) {
